@@ -242,7 +242,7 @@
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
-                </>
+                </iframe>
             </div>
 
             {{-- Social Media Links (Bawah Peta) --}}

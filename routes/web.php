@@ -7,7 +7,7 @@ use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\PembelianController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
-
+use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\RoleMiddleware;
 
@@ -25,7 +25,7 @@ Route::get('/produk', [ProdukController::class, 'index'])->name('user.produk.ind
 
 // Rute Kontak (Dipindahkan ke sini agar rapi)
 Route::get('/kontak', function () {
-    return view('user.kontak.index'); 
+    return view('user.kontak.index');
 })->name('kontak');
 
 
@@ -37,6 +37,10 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])
+    ->name('password.request');
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
+    ->name('password.email');
 
 
 // ====================================================

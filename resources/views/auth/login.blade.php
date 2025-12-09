@@ -6,13 +6,13 @@
     /* BACKGROUND KHUSUS HALAMAN AUTH */
     body {
         /* Latar belakang gambar dengan overlay hijau gelap */
-        background: linear-gradient(rgba(25, 135, 84, 0.85), rgba(20, 80, 50, 0.9)), 
+        background: linear-gradient(rgba(25, 135, 84, 0.85), rgba(20, 80, 50, 0.9)),
                     url("{{ asset('images/hero_background.jpg') }}") no-repeat center center/cover;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
     }
-    
+
     /* MENYESUAIKAN LAYOUT AGAR CARD DI TENGAH */
     .main-content {
         flex: 1;
@@ -34,7 +34,7 @@
         position: relative;
         overflow: hidden;
     }
-    
+
     /* HIASAN ATAS KARTU */
     .auth-card::before {
         content: '';
@@ -108,7 +108,7 @@
 @section('content')
 
 <div class="auth-card animate__animated animate__fadeInUp">
-    
+
     <div class="text-center mb-4">
         {{-- Ganti dengan logo Anda --}}
         {{-- <img src="{{ asset('storage/logo/logo_agrooseed.png') }}" alt="Logo" class="auth-logo"> --}}
@@ -156,7 +156,7 @@
                 <input type="checkbox" class="form-check-input" id="remember">
                 <label class="form-check-label small text-muted" for="remember">Ingat Saya</label>
             </div>
-            <a href="#" class="small text-success fw-bold text-decoration-none">Lupa Sandi?</a>
+            <a href="{{ route('password.request') }}" class="small text-success fw-bold text-decoration-none">Lupa Sandi?</a>
         </div>
 
         <button type="submit" class="btn-auth">
